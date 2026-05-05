@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>happy bday nooowwmii 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0eaff;
+    --bg2: #e8deff;
+    --purple: #7c4daa;
+    --purple-light: #a370d8;
+    --purple-dark: #4a2075;
+    --accent: #d4a8ff;
+    --pink-soft: #ffd6f0;
+    --text: #3a1a5e;
+    --white: #fff;
+    --card: rgba(255,255,255,0.72);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text);
+  }
+
+  /* ── FLOATING EMOJI BG ── */
+  #emoji-bg {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none; overflow: hidden;
+  }
+  .float-emoji {
+    position: absolute;
+    font-size: 1.6rem;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.85; }
+    90%  { opacity: 0.85; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── PAGES ── */
+  .page {
+    position: fixed; inset: 0; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 24px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transform: translateY(30px);
+  }
+  .page.active {
+    opacity: 1; pointer-events: all;
+    transform: translateY(0);
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    border-radius: 28px;
+    border: 1.5px solid rgba(164,112,216,0.25);
+    box-shadow: 0 8px 40px rgba(124,77,170,0.13), 0 2px 8px rgba(164,112,216,0.08);
+    padding: 44px 40px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+  }
+
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: var(--purple);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.1rem;
+    color: var(--purple);
+    margin-bottom: 14px;
+  }
+  .subtitle {
+    font-size: 1.05rem;
+    color: #7a5a9a;
+    margin-bottom: 26px;
+    line-height: 1.65;
+  }
+  .tiny {
+    font-size: 0.78rem;
+    color: #b090d0;
+    margin-top: 10px;
+  }
+
+  /* ── BUTTON ── */
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--purple-light), var(--purple));
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 8px;
+    box-shadow: 0 4px 18px rgba(124,77,170,0.28);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 28px rgba(124,77,170,0.35);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--purple);
+    border: 2px solid var(--accent);
+    box-shadow: none;
+  }
+  .btn-ghost:hover {
+    background: var(--accent);
+    color: var(--purple-dark);
+  }
+
+  /* ── LOVE QUESTION ── */
+  #love-yes {
+    background: linear-gradient(135deg, #f472b6, #e879f9);
+  }
+  #love-no {
+    position: fixed;
+    z-index: 999;
+    background: linear-gradient(135deg, #94a3b8, #64748b);
+    transition: top 0.05s, left 0.05s;
+    pointer-events: all;
+  }
+  #love-no:hover { cursor: not-allowed; }
+
+  /* ── OPTIONS GRID ── */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .opt-btn {
+    background: linear-gradient(135deg, var(--pink-soft), var(--accent));
+    border: none;
+    border-radius: 16px;
+    padding: 18px 10px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--purple-dark);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 3px 12px rgba(164,112,216,0.15);
+    display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+  }
+  .opt-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 24px rgba(124,77,170,0.22);
+  }
+  .opt-btn .opt-emoji { font-size: 1.9rem; }
+
+  /* ── FINAL CONFETTI ── */
+  #confetti-wrap {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 2000;
+    overflow: hidden;
+  }
+  .confetti-p {
+    position: absolute;
+    top: -20px;
+    width: 10px; height: 14px;
+    border-radius: 2px;
+    animation: confettiFall linear infinite;
+    opacity: 0;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0.4; }
+  }
+
+  /* ── WISH LETTER ── */
+  .letter {
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px;
+    padding: 26px 28px;
+    text-align: left;
+    font-size: 0.97rem;
+    line-height: 1.75;
+    color: var(--text);
+    margin: 16px 0;
+    border-left: 4px solid var(--accent);
+  }
+  .letter p { margin-bottom: 10px; }
+  .letter .sig {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--purple);
+    margin-top: 14px;
+  }
+
+  /* ── PROGRESS DOTS ── */
+  .dots {
+    display: flex; gap: 8px;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+  .dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.35;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .dot.done { opacity: 1; transform: scale(1.3); background: var(--purple); }
+
+  /* ── SCROLLABLE INNER ── */
+  .scrollable {
+    max-height: 55vh;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .scrollable::-webkit-scrollbar { width: 4px; }
+  .scrollable::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+  /* decorative sparkle */
+  .sparkle {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: sparkSpin 3s ease-in-out infinite;
+  }
+  @keyframes sparkSpin {
+    0%,100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.4) rotate(180deg); opacity: 0.6; }
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 30px 20px; }
+    h1 { font-size: 2.1rem; }
+    .options-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating emoji background -->
+<div id="emoji-bg"></div>
+<div id="confetti-wrap"></div>
+
+<!-- ══════════ PAGE 0 — ENTER ══════════ -->
+<div class="page active" id="p0">
+  <div class="card">
+    <span class="sparkle" style="top:14px;right:18px">✨</span>
+    <span class="sparkle" style="top:18px;left:16px;animation-delay:1s">🌸</span>
+    <div class="dots" id="dots0"></div>
+    <h1>psssst 👀</h1>
+    <p class="subtitle">
+      okay so um… someone made something for you.<br>
+      and it is <em>very</em> embarrassing for them.<br>
+      proceed with caution nooowwmii 💀
+    </p>
+    <button class="btn" onclick="goTo(1)">okay fine let me see 👁️</button>
+    <p class="tiny">no going back after this btw</p>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 1 — WHO AM I ══════════ -->
+<div class="page" id="p1">
+  <div class="card">
+    <span class="sparkle" style="top:14px;right:18px;animation-delay:0.5s">💜</span>
+    <div class="dots" id="dots1"></div>
+    <h2>wait hold on first—</h2>
+    <p class="subtitle">
+      do you know who sent you this link?<br>
+      choose wisely. your answer doesn't matter<br>
+      I'm telling you either way 😌
+    </p>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="goTo(2)">
+        <span class="opt-emoji">🥺</span>
+        my bestie mahnu
+      </button>
+      <button class="opt-btn" onclick="goTo(2)">
+        <span class="opt-emoji">💀</span>
+        some weirdo lol
+      </button>
+      <button class="opt-btn" onclick="goTo(2)">
+        <span class="opt-emoji">🤔</span>
+        no idea actually
+      </button>
+      <button class="opt-btn" onclick="goTo(2)">
+        <span class="opt-emoji">🙈</span>
+        MAHNWWRRRR omg
+      </button>
+    </div>
+    <p class="tiny">hint: its mahnwwrrrr 💅</p>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 2 — BIRTHDAY REVEAL ══════════ -->
+<div class="page" id="p2">
+  <div class="card">
+    <span class="sparkle" style="top:14px;right:18px">🎂</span>
+    <span class="sparkle" style="bottom:14px;left:18px;animation-delay:1.5s">🎉</span>
+    <div class="dots" id="dots2"></div>
+    <h1>HAPPY BIRTHDAY<br>nooowwmii!! 🥳</h1>
+    <p class="subtitle">
+      21 years old. twenty. one. years.<br>
+      and you're STILL like this?? 😭<br>
+      proud of you honestly 💜
+    </p>
+    <button class="btn" onclick="goTo(3)">aww what else 🥺</button>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 3 — THE LETTER ══════════ -->
+<div class="page" id="p3">
+  <div class="card scrollable-wrapper">
+    <div class="dots" id="dots3"></div>
+    <h2>okay so listen 👇</h2>
+    <div class="scrollable">
+      <div class="letter">
+        <p>dear nooowwmii 🌸</p>
+        <p>okay first of all — happy birthday you absolute menace 🎉</p>
+        <p>i genuinely cannot believe i know someone as chaotic AND as comforting as you at the same time?? like how does that even work. you're a walking contradiction and somehow that's your best trait 💀</p>
+        <p>from bestfriends to whatever this is now — i wouldn't trade it for literally anything. not even for unlimited wifi. not even close.</p>
+        <p>you deserve the best birthday, the best cake, the best everything. and i hope today feels like the warmest hug even if i can't be there 🤍</p>
+        <p>also if you cry reading this i will NOT be acknowledging it publicly. but secretly i'll be very soft about it 🙈</p>
+        <p class="sig">— your Mahnwwrrrr 💜</p>
+      </div>
+    </div>
+    <button class="btn" onclick="goTo(4)" style="margin-top:16px">i'm not crying YOU'RE crying 😭</button>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 4 — THE QUESTION ══════════ -->
+<div class="page" id="p4">
+  <div class="card">
+    <div class="dots" id="dots4"></div>
+    <h2>okay but real talk 🤨</h2>
+    <p class="subtitle">
+      i have one very important question<br>
+      and it requires your honest answer.<br>
+      (the NO button might be a lil shy tho 😇)
+    </p>
+    <p style="font-family:'Dancing Script',cursive;font-size:2rem;color:var(--purple);margin:16px 0">
+      do you love meee? 🥺
+    </p>
+    <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn" id="love-yes" onclick="goTo(5)">YES 💜 obviously</button>
+      <button class="btn" id="love-no" onclick="noBtnClick()">no 🙄</button>
+    </div>
+    <p class="tiny" id="no-hint"></p>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 5 — YESSS ══════════ -->
+<div class="page" id="p5">
+  <div class="card">
+    <div class="dots" id="dots5"></div>
+    <h1>I KNEW IT 😭💜</h1>
+    <p class="subtitle">
+      okay i'm screaming right now.<br>
+      THE RIGHT ANSWER WAS CHOSEN.<br>
+      nooowwmii is the best person ever certified ✅
+    </p>
+    <div style="font-size:2.5rem;letter-spacing:6px;margin:18px 0">
+      🎂🥳💜✨🌸🎉
+    </div>
+    <button class="btn" onclick="goTo(6)">keep going 💌</button>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 6 — FINAL WISHES ══════════ -->
+<div class="page" id="p6">
+  <div class="card">
+    <span class="sparkle" style="top:10px;right:16px">🌟</span>
+    <span class="sparkle" style="top:10px;left:16px;animation-delay:2s">💜</span>
+    <div class="dots" id="dots6"></div>
+    <h2>for your birthday i wish you— 🎁</h2>
+    <div class="options-grid" style="margin-top:16px">
+      <div class="opt-btn" style="cursor:default">
+        <span class="opt-emoji">😴</span>
+        actual good sleep for once
+      </div>
+      <div class="opt-btn" style="cursor:default">
+        <span class="opt-emoji">🍰</span>
+        cake that hits different
+      </div>
+      <div class="opt-btn" style="cursor:default">
+        <span class="opt-emoji">💌</span>
+        texts that make u smile
+      </div>
+      <div class="opt-btn" style="cursor:default">
+        <span class="opt-emoji">🌸</span>
+        a year of soft moments
+      </div>
+      <div class="opt-btn" style="cursor:default;grid-column:1/-1">
+        <span class="opt-emoji">💜</span>
+        and me. always me. duh.
+      </div>
+    </div>
+    <button class="btn" onclick="goTo(7)" style="margin-top:20px">last one 🥺</button>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 7 — FINALE ══════════ -->
+<div class="page" id="p7">
+  <div class="card">
+    <div class="dots" id="dots7"></div>
+    <h1 style="font-size:2.4rem">happy birthday<br>my nooowwmii 💜🎂</h1>
+    <p class="subtitle" style="margin-top:10px">
+      may 7, 2026 — you turn 21 and honestly?<br>
+      the world got better the day you were born.<br>
+      (cringe but also TRUE so deal with it 😭)
+    </p>
+    <div style="font-size:3rem;letter-spacing:8px;margin:20px 0">
+      🎂💜🎉🌸✨🥳
+    </div>
+    <p style="font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--purple)">
+      love you so much, always 🌸<br>— Mahnwwrrrr
+    </p>
+    <button class="btn" onclick="launchConfetti()" style="margin-top:20px">
+      🎉 celebrate!!
+    </button>
+  </div>
+</div>
+
+<script>
+  // ── CONFIG ──
+  const TOTAL = 8;
+  const EMOJIS = ['💜','🌸','✨','🎂','🥳','🎉','💫','🌷','💕','🦋','🎀','💝','🌺','⭐','🫧'];
+
+  // ── EMOJI BG ──
+  function spawnEmoji() {
+    const el = document.createElement('div');
+    el.className = 'float-emoji';
+    el.textContent = EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (1.2 + Math.random()*1.4) + 'rem';
+    const dur = 7 + Math.random()*8;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = (Math.random()*2) + 's';
+    document.getElementById('emoji-bg').appendChild(el);
+    setTimeout(() => el.remove(), (dur+2)*1000);
+  }
+  setInterval(spawnEmoji, 420);
+  for(let i=0;i<10;i++) spawnEmoji();
+
+  // ── DOTS ──
+  function buildDots(pageId, current) {
+    const el = document.getElementById('dots'+pageId);
+    if(!el) return;
+    el.innerHTML = '';
+    for(let i=0;i<TOTAL;i++){
+      const d = document.createElement('div');
+      d.className = 'dot' + (i<=current?' done':'');
+      el.appendChild(d);
+    }
+  }
+
+  // ── NAV ──
+  let currentPage = 0;
+  function goTo(n) {
+    document.getElementById('p'+currentPage).classList.remove('active');
+    currentPage = n;
+    document.getElementById('p'+n).classList.add('active');
+    buildDots(n, n);
+    if(n===4) positionNoBtn();
+    if(n===7) launchConfetti();
+  }
+  // Init dots for page 0
+  buildDots(0, 0);
+
+  // ── MOVING NO BUTTON ──
+  let noBtn;
+  function positionNoBtn() {
+    noBtn = document.getElementById('love-no');
+    // place it near the card center initially
+    const card = document.querySelector('#p4 .card');
+    const r = card.getBoundingClientRect();
+    noBtn.style.left = (r.left + r.width*0.62) + 'px';
+    noBtn.style.top  = (r.top  + r.height*0.72) + 'px';
+  }
+  function noBtnClick() {
+    // just run away, don't navigate
+    moveNoBtn();
+  }
+  function moveNoBtn() {
+    const margin = 80;
+    const x = margin + Math.random()*(window.innerWidth  - 2*margin - 130);
+    const y = margin + Math.random()*(window.innerHeight - 2*margin - 60);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top  = y + 'px';
+    document.getElementById('no-hint').textContent = "lol good luck catching that 😂";
+  }
+  document.addEventListener('mousemove', e => {
+    if(currentPage !== 4 || !noBtn) return;
+    const r = noBtn.getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    const dist = Math.hypot(e.clientX-cx, e.clientY-cy);
+    if(dist < 80) moveNoBtn();
+  });
+  // Touch support
+  document.addEventListener('touchmove', e => {
+    if(currentPage !== 4 || !noBtn) return;
+    const t = e.touches[0];
+    const r = noBtn.getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    const dist = Math.hypot(t.clientX-cx, t.clientY-cy);
+    if(dist < 90) moveNoBtn();
+  }, {passive:true});
+
+  // ── CONFETTI ──
+  function launchConfetti() {
+    const wrap = document.getElementById('confetti-wrap');
+    wrap.innerHTML = '';
+    const colors = ['#d4a8ff','#f9a8d4','#a78bfa','#fde68a','#6ee7b7','#fbcfe8','#c4b5fd'];
+    for(let i=0;i<90;i++){
+      const p = document.createElement('div');
+      p.className = 'confetti-p';
+      p.style.left = Math.random()*100 + 'vw';
+      p.style.background = colors[Math.floor(Math.random()*colors.length)];
+      p.style.width  = (8+Math.random()*7)+'px';
+      p.style.height = (10+Math.random()*10)+'px';
+      p.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+      p.style.animationDuration = (2+Math.random()*3)+'s';
+      p.style.animationDelay   = (Math.random()*1.5)+'s';
+      wrap.appendChild(p);
+    }
+    setTimeout(()=>wrap.innerHTML='', 5000);
+  }
+</script>
+</body>
+</html>
